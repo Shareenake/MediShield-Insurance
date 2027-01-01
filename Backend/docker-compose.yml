@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:17
+    environment: {POSTGRES_PASSWORD: dev, POSTGRES_DB: intake}
+    ports: ["127.0.0.1:5432:5432"]
+  redis:
+    image: redis:7
+    command: redis-server --appendonly yes
+    ports: ["127.0.0.1:6379:6379"]
+  s3:
+    image: chrislusf/seaweedfs  
+    command: server -s3 -dir=/data
+    ports: ["127.0.0.1:8333:8333"]
+    volumes: ["s3data:/data"]
+volumes: {s3data: {}}
